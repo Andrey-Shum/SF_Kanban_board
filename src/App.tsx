@@ -1,4 +1,5 @@
 import './App.css'
+import Board from './components/Board'
 
 function App() {
   return (
@@ -7,10 +8,7 @@ function App() {
         <h1>Awesome Kanban Board</h1>
       </header>
 
-      <section className="board">
-        <h2>Kanban Board</h2>
-        <p>Здесь будет располагаться наша доска задач.</p>
-      </section>
+      <Board />
     </main>
   )
 }

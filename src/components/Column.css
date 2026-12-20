@@ -1,0 +1,21 @@
+.column {
+  flex: 1;
+  min-width: 240px;
+  max-width: 300px;
+  padding: 12px;
+  background-color: #ebecf0;
+  border-radius: 6px;
+}
+
+.column__title {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.column__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100px;
+}
