@@ -1,0 +1,38 @@
+.task-details {
+    flex: 1;
+    padding: 32px;
+    background-color: #ffffff;
+}
+
+.task-details__back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #0079bf;
+    text-decoration: none;
+}
+
+.task-details__back:hover {
+    text-decoration: underline;
+}
+
+.task-details__title {
+    margin: 0 0 24px;
+    font-size: 24px;
+}
+
+.task-details__label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.task-details__description {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    min-height: 180px;
+    padding: 12px;
+    border: 1px solid #dfe1e6;
+    border-radius: 4px;
+    resize: vertical;
+}

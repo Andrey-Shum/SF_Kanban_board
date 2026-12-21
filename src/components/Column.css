@@ -1,42 +1,42 @@
 .column {
-  flex: 1;
-  min-width: 240px;
-  max-width: 300px;
-  padding: 12px;
-  background-color: #ebecf0;
-  border-radius: 6px;
+    flex: 1;
+    min-width: 240px;
+    max-width: 300px;
+    padding: 12px;
+    background-color: #ebecf0;
+    border-radius: 6px;
 }
 
 .column__title {
-  margin: 0 0 16px;
-  font-size: 16px;
-  font-weight: 600;
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .column__tasks {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100px;
 }
 
 .column__add-task {
-  margin-top: 12px;
+    margin-top: 12px;
 }
 
 .column__add-button {
-  width: 100%;
-  padding: 8px;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: #5e6c84;
-  text-align: left;
-  cursor: pointer;
-  font-size: 14px;
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #5e6c84;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
 }
 
 .column__add-button:hover {
-  background-color: #dfe1e6;
-  color: #172b4d;
+    background-color: #dfe1e6;
+    color: #172b4d;
 }

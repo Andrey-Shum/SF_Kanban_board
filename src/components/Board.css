@@ -1,17 +1,17 @@
 .board {
-  flex: 1;
-  padding: 32px;
+    flex: 1;
+    padding: 32px;
 }
 
 .board__title {
-  margin: 0 0 20px;
-  font-size: 22px;
-  font-weight: 600;
+    margin: 0 0 20px;
+    font-size: 22px;
+    font-weight: 600;
 }
 
 .board__columns {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  min-height: 200px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 200px;
 }
