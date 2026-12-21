@@ -10,7 +10,7 @@
 
 .column__title {
     margin: 0 0 16px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
 }
 
@@ -34,7 +34,7 @@
     color: #5e6c84;
     text-align: left;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .column__add-button:hover:not(:disabled) {

@@ -54,7 +54,7 @@ function App() {
         <BrowserRouter>
             <div className="app">
                 <header className="app__header">
-                    <h1>Awesome Kanban Board</h1>
+                    <h1 className="app__title">Awesome Kanban Board</h1>
                     <UserMenu />
                 </header>
 
@@ -83,17 +83,23 @@ function App() {
 
                 <footer className="app__footer">
                     <div className="app__counters">
-                        <p>
-                            Active tasks: <strong>{activeTasksCount}</strong>
+                        <p className="app__counter">
+                            Active tasks:
+                            <strong className="app__counter-value">
+                                {activeTasksCount}
+                            </strong>
                         </p>
-                        <p>
-                            Finished tasks:{' '}
-                            <strong>{finishedTasksCount}</strong>
+
+                        <p className="app__counter">
+                            Finished tasks:
+                            <strong className="app__counter-value">
+                                {finishedTasksCount}
+                            </strong>
                         </p>
                     </div>
 
                     <p className="app__copyright">
-                        Kanban board by &lt;NAME&gt;, &lt;YEAR&gt;
+                        Kanban board by &lt;NAME&gt;, {new Date().getFullYear()}
                     </p>
                 </footer>
             </div>

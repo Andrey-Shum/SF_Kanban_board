@@ -12,14 +12,20 @@ function UserMenu() {
                 className="user-menu__button"
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
+                aria-expanded={isOpen}
+                aria-haspopup="true"
+                aria-label="User menu"
             >
                 <span className="user-menu__avatar">
                     <img src={ellipse} alt="" />
                     <img src={userAvatar} alt="User avatar" />
                 </span>
+
                 <span className="user-menu__arrow">
                     <span
-                        className={`user-menu__arrow-icon ${isOpen ? 'user-menu__arrow-icon--open' : ''}`}
+                        className={`user-menu__arrow-icon ${
+                            isOpen ? 'user-menu__arrow-icon--open' : ''
+                        }`}
                     />
                 </span>
             </button>

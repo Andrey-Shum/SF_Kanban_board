@@ -35,7 +35,7 @@ function AddTaskForm({ onAdd, onCancel }: AddTaskFormProps) {
 
             <div className="add-task-form__actions">
                 <button className="add-task-form__submit" type="submit">
-                    Add card
+                    Submit
                 </button>
 
                 <button

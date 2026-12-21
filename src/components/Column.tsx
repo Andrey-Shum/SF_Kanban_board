@@ -86,7 +86,7 @@ function Column({
                         disabled={!onAddTask && availableTasks.length === 0}
                         onClick={() => setIsFormOpen(true)}
                     >
-                        + Add a card
+                        + Add card
                     </button>
                 )}
             </div>

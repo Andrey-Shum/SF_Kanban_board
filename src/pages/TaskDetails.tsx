@@ -40,7 +40,7 @@ function TaskDetails({ tasks, onUpdateDescription }: TaskDetailsProps) {
                 onChange={(event) =>
                     onUpdateDescription(task.id, event.target.value)
                 }
-                placeholder="Add a description..."
+                placeholder="This task has no description"
                 aria-label="Task description"
             />
         </section>
