@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { initialTasks } from '../data/initialTasks'
-import type { Task } from '../types/Task'
+import type { Task, TaskStatus } from '../types/Task'
 import './Board.css'
 import Column from './Column'
 
@@ -18,6 +18,16 @@ function Board() {
     setTasks((currentTasks) => [...currentTasks, newTask])
   }
 
+  const handleMoveTask = (taskId: string, newStatus: TaskStatus) => {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === taskId
+          ? { ...task, status: newStatus }
+          : task,
+      ),
+    )
+  }
+
   return (
     <section className="board">
       <h2 className="board__title">Kanban Board</h2>
@@ -28,21 +38,25 @@ function Board() {
           tasks={tasks.filter((task) => task.status === 'backlog')}
           isBacklog
           onAddTask={handleAddTask}
+          onMoveTask={handleMoveTask}
         />
 
         <Column
           title="Ready"
           tasks={tasks.filter((task) => task.status === 'ready')}
+          onMoveTask={handleMoveTask}
         />
 
         <Column
           title="In Progress"
           tasks={tasks.filter((task) => task.status === 'in-progress')}
+          onMoveTask={handleMoveTask}
         />
 
         <Column
           title="Finished"
           tasks={tasks.filter((task) => task.status === 'finished')}
+          onMoveTask={handleMoveTask}
         />
       </div>
     </section>

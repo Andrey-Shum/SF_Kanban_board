@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Task } from '../types/Task'
+import type { Task, TaskStatus } from '../types/Task'
 import TaskCard from './TaskCard'
 import AddTaskForm from './AddTaskForm'
 import './Column.css'
@@ -9,6 +9,7 @@ interface ColumnProps {
   tasks: Task[]
   isBacklog?: boolean
   onAddTask?: (title: string) => void
+  onMoveTask: (taskId: string, newStatus: TaskStatus) => void
 }
 
 function Column({
@@ -16,6 +17,7 @@ function Column({
   tasks,
   isBacklog = false,
   onAddTask,
+  onMoveTask,
 }: ColumnProps) {
   const [isFormOpen, setIsFormOpen] = useState(false)
 
@@ -30,7 +32,11 @@ function Column({
 
       <div className="column__tasks">
         {tasks.map((task) => (
-          <TaskCard key={task.id} task={task} />
+          <TaskCard
+            key={task.id}
+            task={task}
+            onMoveTask={onMoveTask}
+          />
         ))}
       </div>
 
