@@ -9,6 +9,14 @@ interface BoardProps {
 }
 
 function Board({ tasks, setTasks }: BoardProps) {
+    const activeTasksCount = tasks.filter(
+        (task) => task.status !== 'finished',
+    ).length
+
+    const finishedTasksCount = tasks.filter(
+        (task) => task.status === 'finished',
+    ).length
+
     const handleAddTask = (title: string) => {
         const newTask: Task = {
             id: crypto.randomUUID(),
@@ -60,6 +68,14 @@ function Board({ tasks, setTasks }: BoardProps) {
                     tasks={tasks.filter((task) => task.status === 'finished')}
                     onMoveTask={handleMoveTask}
                 />
+            </div>
+            <div className="board__summary">
+                <p>
+                    Active tasks: <strong>{activeTasksCount}</strong>
+                </p>
+                <p>
+                    Finished tasks: <strong>{finishedTasksCount}</strong>
+                </p>
             </div>
         </section>
     )
