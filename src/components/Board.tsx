@@ -1,11 +1,35 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { initialTasks } from '../data/initialTasks'
 import type { Task, TaskStatus } from '../types/Task'
 import './Board.css'
 import Column from './Column'
 
+const STORAGE_KEY = 'kanban-tasks'
+
+function getSavedTasks(): Task[] {
+  try {
+    const savedTasks = localStorage.getItem(STORAGE_KEY)
+
+    if (!savedTasks) {
+      return initialTasks
+    }
+
+    const parsedTasks: unknown = JSON.parse(savedTasks)
+
+    return Array.isArray(parsedTasks)
+      ? (parsedTasks as Task[])
+      : initialTasks
+  } catch {
+    return initialTasks
+  }
+}
+
 function Board() {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks)
+  const [tasks, setTasks] = useState<Task[]>(getSavedTasks)
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+  }, [tasks])
 
   const handleAddTask = (title: string) => {
     const newTask: Task = {
