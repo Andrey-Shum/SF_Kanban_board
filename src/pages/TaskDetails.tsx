@@ -13,7 +13,7 @@ function TaskDetails({ tasks, onUpdateDescription }: TaskDetailsProps) {
 
     if (!task) {
         return (
-            <section>
+            <section className="task-details">
                 <h2>Task not found</h2>
                 <Link to="/">Return to board</Link>
             </section>
@@ -22,15 +22,16 @@ function TaskDetails({ tasks, onUpdateDescription }: TaskDetailsProps) {
 
     return (
         <section className="task-details">
-            <Link className="task-details__back" to="/">
-                Back to board
+            <Link
+                className="task-details__close"
+                to="/"
+                aria-label="Close task details"
+            >
+                <span className="task-details__close-line" />
+                <span className="task-details__close-line" />
             </Link>
 
             <h2 className="task-details__title">{task.title}</h2>
-
-            <label className="task-details__label" htmlFor="task-description">
-                Description
-            </label>
 
             <textarea
                 className="task-details__description"
@@ -40,6 +41,7 @@ function TaskDetails({ tasks, onUpdateDescription }: TaskDetailsProps) {
                     onUpdateDescription(task.id, event.target.value)
                 }
                 placeholder="Add a description..."
+                aria-label="Task description"
             />
         </section>
     )

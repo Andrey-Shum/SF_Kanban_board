@@ -9,13 +9,12 @@ interface BoardProps {
 }
 
 function Board({ tasks, setTasks }: BoardProps) {
-    const activeTasksCount = tasks.filter(
-        (task) => task.status !== 'finished',
-    ).length
-
-    const finishedTasksCount = tasks.filter(
-        (task) => task.status === 'finished',
-    ).length
+    const backlogTasks = tasks.filter((task) => task.status === 'backlog')
+    const readyTasks = tasks.filter((task) => task.status === 'ready')
+    const inProgressTasks = tasks.filter(
+        (task) => task.status === 'in-progress',
+    )
+    const finishedTasks = tasks.filter((task) => task.status === 'finished')
 
     const handleAddTask = (title: string) => {
         const newTask: Task = {
@@ -38,44 +37,37 @@ function Board({ tasks, setTasks }: BoardProps) {
 
     return (
         <section className="board">
-            <h2 className="board__title">Kanban Board</h2>
-
             <div className="board__columns">
                 <Column
                     title="Backlog"
-                    tasks={tasks.filter((task) => task.status === 'backlog')}
-                    isBacklog
+                    tasks={backlogTasks}
                     onAddTask={handleAddTask}
                     onMoveTask={handleMoveTask}
                 />
 
                 <Column
                     title="Ready"
-                    tasks={tasks.filter((task) => task.status === 'ready')}
+                    tasks={readyTasks}
+                    availableTasks={backlogTasks}
+                    nextStatus="ready"
                     onMoveTask={handleMoveTask}
                 />
 
                 <Column
                     title="In Progress"
-                    tasks={tasks.filter(
-                        (task) => task.status === 'in-progress',
-                    )}
+                    tasks={inProgressTasks}
+                    availableTasks={readyTasks}
+                    nextStatus="in-progress"
                     onMoveTask={handleMoveTask}
                 />
 
                 <Column
                     title="Finished"
-                    tasks={tasks.filter((task) => task.status === 'finished')}
+                    tasks={finishedTasks}
+                    availableTasks={inProgressTasks}
+                    nextStatus="finished"
                     onMoveTask={handleMoveTask}
                 />
-            </div>
-            <div className="board__summary">
-                <p>
-                    Active tasks: <strong>{activeTasksCount}</strong>
-                </p>
-                <p>
-                    Finished tasks: <strong>{finishedTasksCount}</strong>
-                </p>
             </div>
         </section>
     )

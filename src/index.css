@@ -13,10 +13,16 @@
     box-sizing: border-box;
 }
 
+html,
 body {
+    width: 100%;
     min-width: 320px;
-    min-height: 100vh;
+    min-height: 100%;
     margin: 0;
+}
+
+body {
+    min-height: 100vh;
 }
 
 button,
@@ -26,5 +32,8 @@ textarea {
 }
 
 #root {
+    width: 100%;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }

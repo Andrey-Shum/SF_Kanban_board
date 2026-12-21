@@ -7,7 +7,8 @@ import './Column.css'
 interface ColumnProps {
     title: string
     tasks: Task[]
-    isBacklog?: boolean
+    availableTasks?: Task[]
+    nextStatus?: TaskStatus
     onAddTask?: (title: string) => void
     onMoveTask: (taskId: string, newStatus: TaskStatus) => void
 }
@@ -15,7 +16,8 @@ interface ColumnProps {
 function Column({
     title,
     tasks,
-    isBacklog = false,
+    availableTasks = [],
+    nextStatus,
     onAddTask,
     onMoveTask,
 }: ColumnProps) {
@@ -23,6 +25,14 @@ function Column({
 
     const handleAddTask = (taskTitle: string) => {
         onAddTask?.(taskTitle)
+        setIsFormOpen(false)
+    }
+
+    const handleSelectTask = (taskId: string) => {
+        if (nextStatus) {
+            onMoveTask(taskId, nextStatus)
+        }
+
         setIsFormOpen(false)
     }
 
@@ -40,24 +50,46 @@ function Column({
                 ))}
             </div>
 
-            {isBacklog && (
-                <div className="column__add-task">
-                    {isFormOpen ? (
+            <div className="column__add-task">
+                {isFormOpen ? (
+                    onAddTask ? (
                         <AddTaskForm
                             onAdd={handleAddTask}
                             onCancel={() => setIsFormOpen(false)}
                         />
                     ) : (
-                        <button
-                            className="column__add-button"
-                            type="button"
-                            onClick={() => setIsFormOpen(true)}
-                        >
-                            + Add a card
-                        </button>
-                    )}
-                </div>
-            )}
+                        <div className="column__task-options">
+                            {availableTasks.map((task) => (
+                                <button
+                                    key={task.id}
+                                    className="column__task-option"
+                                    type="button"
+                                    onClick={() => handleSelectTask(task.id)}
+                                >
+                                    {task.title}
+                                </button>
+                            ))}
+
+                            <button
+                                className="column__task-cancel"
+                                type="button"
+                                onClick={() => setIsFormOpen(false)}
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                    )
+                ) : (
+                    <button
+                        className="column__add-button"
+                        type="button"
+                        disabled={!onAddTask && availableTasks.length === 0}
+                        onClick={() => setIsFormOpen(true)}
+                    >
+                        + Add a card
+                    </button>
+                )}
+            </div>
         </section>
     )
 }

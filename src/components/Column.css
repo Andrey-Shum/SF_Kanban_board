@@ -1,10 +1,11 @@
 .column {
-    flex: 1;
-    min-width: 240px;
-    max-width: 300px;
+    flex: 0 0 282px;
+    width: 282px;
+    min-width: 282px;
+    max-width: 282px;
     padding: 12px;
     background-color: #ebecf0;
-    border-radius: 6px;
+    border-radius: 10px;
 }
 
 .column__title {
@@ -36,7 +37,38 @@
     font-size: 14px;
 }
 
-.column__add-button:hover {
+.column__add-button:hover:not(:disabled) {
     background-color: #dfe1e6;
     color: #172b4d;
+}
+
+.column__add-button:disabled {
+    color: #a5adba;
+    cursor: not-allowed;
+}
+
+.column__task-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.column__task-option {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: #172b4d;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.column__task-option:hover {
+    background-color: #ebecf0;
 }
