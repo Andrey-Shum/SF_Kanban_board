@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import App from './App'
 
 // Создаём корневой элемент React и запускаем приложение
 createRoot(document.getElementById('root')!).render(
