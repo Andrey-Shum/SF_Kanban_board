@@ -3,9 +3,9 @@ import type { TaskStatus } from '../types/Task'
 // Допустимые переходы задачи между статусами
 export const taskTransitions: Record<TaskStatus, TaskStatus[]> = {
     backlog: ['ready'],
-    ready: ['backlog', 'in-progress'],
-    'in-progress': ['ready', 'finished'],
-    finished: ['in-progress'],
+    ready: ['in-progress'],
+    'in-progress': ['finished'],
+    finished: [],
 }
 
 // Названия статусов для отображения в интерфейсе
