@@ -9,6 +9,7 @@ interface TaskCardProps {
 }
 
 function TaskCard({ task, onMoveTask }: TaskCardProps) {
+    // Получаем список статусов, в которые можно переместить задачу
     const availableStatuses = taskTransitions[task.status]
 
     return (
@@ -17,6 +18,7 @@ function TaskCard({ task, onMoveTask }: TaskCardProps) {
                 <Link to={`/tasks/${task.id}`}>{task.title}</Link>
             </h4>
 
+            {/* Выбор нового статуса задачи */}
             {availableStatuses.length > 0 && (
                 <select
                     className="task-card__status"

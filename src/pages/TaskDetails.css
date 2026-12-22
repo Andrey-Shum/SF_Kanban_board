@@ -1,3 +1,4 @@
+/* Основной контейнер страницы с подробностями задачи */
 .task-details {
     position: relative;
     flex: 1;
@@ -9,6 +10,7 @@
     border-radius: 5px;
 }
 
+/* Кнопка закрытия страницы подробностей */
 .task-details__close {
     position: absolute;
     top: 8px;
@@ -21,6 +23,7 @@
     cursor: pointer;
 }
 
+/* Линии, из которых состоит значок закрытия */
 .task-details__close-line {
     position: absolute;
     width: 32px;
@@ -29,14 +32,17 @@
     transform: rotate(45deg);
 }
 
+/* Поворот второй линии для создания крестика */
 .task-details__close-line:last-child {
     transform: rotate(-45deg);
 }
 
+/* Изменение цвета значка закрытия при наведении */
 .task-details__close:hover .task-details__close-line {
     background-color: #5e6c84;
 }
 
+/* Заголовок задачи на странице подробностей */
 .task-details__title {
     margin: 0 0 28px;
     color: #000000;
@@ -45,6 +51,7 @@
     line-height: 28px;
 }
 
+/* Поле для просмотра и редактирования описания задачи */
 .task-details__description {
     display: block;
     width: 621px;
@@ -63,6 +70,7 @@
     font-family: inherit;
 }
 
+/* Цвет подсказки в пустом поле описания */
 .task-details__description::placeholder {
     color: #777777;
 }

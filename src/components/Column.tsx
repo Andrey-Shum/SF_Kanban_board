@@ -21,13 +21,16 @@ function Column({
     onAddTask,
     onMoveTask,
 }: ColumnProps) {
+    // Состояние определяет, открыта ли форма добавления или выбора задачи
     const [isFormOpen, setIsFormOpen] = useState(false)
 
+    // Добавляем задачу и закрываем форму
     const handleAddTask = (taskTitle: string) => {
         onAddTask?.(taskTitle)
         setIsFormOpen(false)
     }
 
+    // Перемещаем выбранную задачу в следующую колонку
     const handleSelectTask = (taskId: string) => {
         if (nextStatus) {
             onMoveTask(taskId, nextStatus)
@@ -40,6 +43,7 @@ function Column({
         <section className="column">
             <h3 className="column__title">{title}</h3>
 
+            {/* Список задач текущей колонки */}
             <div className="column__tasks">
                 {tasks.map((task) => (
                     <TaskCard
@@ -50,6 +54,7 @@ function Column({
                 ))}
             </div>
 
+            {/* Форма добавления задачи или список доступных для перемещения задач */}
             <div className="column__add-task">
                 {isFormOpen ? (
                     onAddTask ? (

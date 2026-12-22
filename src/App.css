@@ -1,3 +1,4 @@
+/* Основной контейнер приложения */
 .app {
     width: 100%;
     min-width: 320px;
@@ -7,6 +8,7 @@
     background-color: #0079bf;
 }
 
+/* Верхняя панель приложения */
 .app__header {
     display: flex;
     align-items: center;
@@ -18,6 +20,7 @@
     color: #ffffff;
 }
 
+/* Заголовок приложения в шапке */
 .app__title {
     margin: 0;
     font-size: 28px;
@@ -25,6 +28,7 @@
     font-weight: 400;
 }
 
+/* Основная область между шапкой и подвалом */
 .app__content {
     flex: 1;
     display: flex;
@@ -32,6 +36,7 @@
     min-width: 0;
 }
 
+/* Нижняя панель приложения */
 .app__footer {
     width: 100%;
     min-height: 55px;
@@ -44,12 +49,14 @@
     background-color: #0067a3;
 }
 
+/* Контейнер счётчиков задач */
 .app__counters {
     display: flex;
     align-items: center;
     gap: 36px;
 }
 
+/* Текст счётчиков */
 .app__counter {
     margin: 0;
     font-size: 18px;
@@ -57,15 +64,32 @@
     color: #ffffff;
 }
 
+/* Числовые значения счётчиков */
 .app__counter-value {
     margin-left: 4px;
     color: #ffffff;
 }
 
+/* Текст авторских прав в подвале */
 .app__copyright {
     margin: 0;
     font-size: 18px;
     line-height: 21px;
     color: #ffffff;
     white-space: nowrap;
+}
+
+/* Адаптация интерфейса для мобильных экранов */
+@media (max-width: 600px) {
+    .app__title {
+        display: none;
+    }
+
+    .app__header {
+        justify-content: flex-end;
+    }
+
+    .app__footer {
+        display: none;
+    }
 }

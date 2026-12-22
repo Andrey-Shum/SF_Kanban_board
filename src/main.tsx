@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
+// Создаём корневой элемент React и запускаем приложение
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <App />

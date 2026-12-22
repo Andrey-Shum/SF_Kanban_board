@@ -1,9 +1,11 @@
+/* Основной контейнер формы добавления задачи */
 .add-task-form {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
+/* Поле для ввода названия задачи */
 .add-task-form__input {
     width: 100%;
     min-height: 70px;
@@ -13,12 +15,14 @@
     resize: vertical;
 }
 
+/* Контейнер с кнопками формы */
 .add-task-form__actions {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
+/* Кнопка подтверждения добавления задачи */
 .add-task-form__submit {
     padding: 8px 12px;
     border: none;
@@ -28,6 +32,7 @@
     cursor: pointer;
 }
 
+/* Кнопка отмены добавления задачи */
 .add-task-form__cancel {
     border: none;
     background: none;

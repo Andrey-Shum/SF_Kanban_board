@@ -1,5 +1,6 @@
 import type { Task } from '../types/Task'
 
+// Начальный список задач для заполнения Kanban-доски
 export const initialTasks: Task[] = [
     {
         id: '1',

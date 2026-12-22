@@ -4,6 +4,7 @@ import userAvatar from '../assets/user-avatar.svg'
 import './UserMenu.css'
 
 function UserMenu() {
+    // Состояние определяет, открыто ли выпадающее меню
     const [isOpen, setIsOpen] = useState(false)
 
     return (
@@ -30,6 +31,7 @@ function UserMenu() {
                 </span>
             </button>
 
+            {/* Выпадающее меню пользователя */}
             {isOpen && (
                 <div className="user-menu__dropdown">
                     <button

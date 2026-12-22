@@ -8,9 +8,13 @@ interface TaskDetailsProps {
 }
 
 function TaskDetails({ tasks, onUpdateDescription }: TaskDetailsProps) {
+    // Получаем идентификатор задачи из адресной строки
     const { id } = useParams<{ id: string }>()
+
+    // Находим задачу с соответствующим идентификатором
     const task = tasks.find((item) => item.id === id)
 
+    // Показываем сообщение, если задача не найдена
     if (!task) {
         return (
             <section className="task-details">
@@ -22,6 +26,7 @@ function TaskDetails({ tasks, onUpdateDescription }: TaskDetailsProps) {
 
     return (
         <section className="task-details">
+            {/* Кнопка закрытия возвращает пользователя на доску */}
             <Link
                 className="task-details__close"
                 to="/"
@@ -33,6 +38,7 @@ function TaskDetails({ tasks, onUpdateDescription }: TaskDetailsProps) {
 
             <h2 className="task-details__title">{task.title}</h2>
 
+            {/* Поле редактирования описания задачи */}
             <textarea
                 className="task-details__description"
                 id="task-description"

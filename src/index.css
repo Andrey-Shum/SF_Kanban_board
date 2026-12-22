@@ -1,3 +1,4 @@
+/* Базовые настройки всего приложения */
 :root {
     font-family: 'Roboto', Arial, sans-serif;
     color: #172b4d;
@@ -8,6 +9,7 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Сброс стандартных отступов и настройка расчёта размеров элементов */
 *,
 *::before,
 *::after {

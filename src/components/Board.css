@@ -1,3 +1,4 @@
+/* Основной контейнер Kanban-доски */
 .board {
     flex: 1;
     width: 100%;
@@ -7,12 +8,14 @@
     flex-direction: column;
 }
 
+/* Заголовок Kanban-доски */
 .board__title {
     margin: 0 0 20px;
     font-size: 22px;
     font-weight: 600;
 }
 
+/* Контейнер, в котором располагаются все колонки доски */
 .board__columns {
     display: flex;
     align-items: flex-start;
@@ -21,4 +24,17 @@
     flex: 1;
     width: 100%;
     min-width: 0;
+}
+
+/* Адаптация Kanban-доски для мобильных экранов шириной до 600px */
+@media (max-width: 600px) {
+    .board {
+        padding: 102px 21px 24px;
+    }
+
+    .board__columns {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 50px;
+    }
 }

@@ -9,6 +9,7 @@ interface BoardProps {
 }
 
 function Board({ tasks, setTasks }: BoardProps) {
+    // Распределяем задачи по колонкам в зависимости от их статуса
     const backlogTasks = tasks.filter((task) => task.status === 'backlog')
     const readyTasks = tasks.filter((task) => task.status === 'ready')
     const inProgressTasks = tasks.filter(
@@ -16,6 +17,7 @@ function Board({ tasks, setTasks }: BoardProps) {
     )
     const finishedTasks = tasks.filter((task) => task.status === 'finished')
 
+    // Создаём новую задачу и добавляем её в Backlog
     const handleAddTask = (title: string) => {
         const newTask: Task = {
             id: crypto.randomUUID(),
@@ -27,6 +29,7 @@ function Board({ tasks, setTasks }: BoardProps) {
         setTasks((currentTasks) => [...currentTasks, newTask])
     }
 
+    // Изменяем статус выбранной задачи
     const handleMoveTask = (taskId: string, newStatus: TaskStatus) => {
         setTasks((currentTasks) =>
             currentTasks.map((task) =>

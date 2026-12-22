@@ -1,3 +1,4 @@
+/* Основной блок колонки Kanban-доски */
 .column {
     flex: 0 0 282px;
     width: 282px;
@@ -8,12 +9,14 @@
     border-radius: 10px;
 }
 
+/* Заголовок колонки */
 .column__title {
     margin: 0 0 16px;
     font-size: 18px;
     font-weight: 600;
 }
 
+/* Контейнер со списком задач внутри колонки */
 .column__tasks {
     display: flex;
     flex-direction: column;
@@ -21,10 +24,12 @@
     min-height: 100px;
 }
 
+/* Блок с кнопкой добавления задачи */
 .column__add-task {
     margin-top: 12px;
 }
 
+/* Кнопка добавления задачи */
 .column__add-button {
     width: 100%;
     padding: 8px;
@@ -37,16 +42,19 @@
     font-size: 18px;
 }
 
+/* Изменение оформления кнопки при наведении */
 .column__add-button:hover:not(:disabled) {
     background-color: #dfe1e6;
     color: #172b4d;
 }
 
+/* Оформление неактивной кнопки */
 .column__add-button:disabled {
     color: #a5adba;
     cursor: not-allowed;
 }
 
+/* Контейнер с вариантами действий над задачей */
 .column__task-options {
     display: flex;
     flex-direction: column;
@@ -57,6 +65,7 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
+/* Кнопка отдельного действия над задачей */
 .column__task-option {
     width: 100%;
     padding: 8px;
@@ -69,6 +78,7 @@
     cursor: pointer;
 }
 
+/* Изменение оформления действия при наведении */
 .column__task-option:hover {
     background-color: #ebecf0;
 }

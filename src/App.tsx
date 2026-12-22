@@ -9,6 +9,7 @@ import './App.css'
 
 const STORAGE_KEY = 'kanban-tasks'
 
+// Загружаем сохранённые задачи из localStorage
 function getSavedTasks(): Task[] {
     try {
         const savedTasks = localStorage.getItem(STORAGE_KEY)
@@ -17,6 +18,7 @@ function getSavedTasks(): Task[] {
             return initialTasks
         }
 
+        // Проверяем полученные данные перед использованием
         const parsedTasks: unknown = JSON.parse(savedTasks)
 
         return Array.isArray(parsedTasks)
@@ -28,12 +30,15 @@ function getSavedTasks(): Task[] {
 }
 
 function App() {
+    // Храним список задач приложения
     const [tasks, setTasks] = useState<Task[]>(getSavedTasks)
 
+    // Сохраняем задачи в localStorage при каждом изменении
     useEffect(() => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
     }, [tasks])
 
+    // Подсчитываем количество задач в Backlog и Finished
     const activeTasksCount = tasks.filter(
         (task) => task.status === 'backlog',
     ).length
@@ -42,6 +47,7 @@ function App() {
         (task) => task.status === 'finished',
     ).length
 
+    // Обновляем описание выбранной задачи
     const handleUpdateDescription = (taskId: string, description: string) => {
         setTasks((currentTasks) =>
             currentTasks.map((task) =>
@@ -53,11 +59,13 @@ function App() {
     return (
         <BrowserRouter>
             <div className="app">
+                {/* Верхняя панель приложения */}
                 <header className="app__header">
                     <h1 className="app__title">Awesome Kanban Board</h1>
                     <UserMenu />
                 </header>
 
+                {/* Основная область с маршрутами приложения */}
                 <main className="app__content">
                     <Routes>
                         <Route
@@ -81,6 +89,7 @@ function App() {
                     </Routes>
                 </main>
 
+                {/* Нижняя панель со счётчиками и авторством */}
                 <footer className="app__footer">
                     <div className="app__counters">
                         <p className="app__counter">
